@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/* ───────────────────────────────────────────────────────────────
+   VANTÉ — Paleta "ley del 10-5-5" (20 colores, nada fuera de aquí)
+   · 10 neutros: Obsidian Black (#151515) → Ivory White (#F8F7F2),
+     con el Warm Taupe del brand book (#9B8E7D) como n-400.
+   · 5 primarios: Sand Beige (#D1C2A8 = sand-300) ± 2 claros / 2 oscuros.
+   · 5 secundarios: Olive Green (#5A5E3D = olive-300) ± 2 claros / 2 oscuros.
+   ─────────────────────────────────────────────────────────────── */
+@theme {
+  --color-*: initial;
+
+  --color-n-0: #f8f7f2;
+  --color-n-100: #eeeae2;
+  --color-n-200: #dfd9ce;
+  --color-n-300: #c4bcaf;
+  --color-n-400: #9b8e7d;
+  --color-n-500: #776d60;
+  --color-n-600: #555049;
+  --color-n-700: #37342f;
+  --color-n-800: #232220;
+  --color-n-900: #151515;
+
+  --color-sand-100: #f2ece1;
+  --color-sand-200: #e3d8c5;
+  --color-sand-300: #d1c2a8;
+  --color-sand-400: #b3a283;
+  --color-sand-500: #8c7c5f;
+
+  --color-olive-100: #a9ac90;
+  --color-olive-200: #7f8362;
+  --color-olive-300: #5a5e3d;
+  --color-olive-400: #44472e;
+  --color-olive-500: #2f3120;
+
+  --font-sans: "Lato", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "EB Garamond Variable", "EB Garamond", ui-serif, Georgia, serif;
+
+  --radius-card: 1.25rem;
+
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Contenedor universal ProWeb — 1200 px de contenido (ver estándar) */
+@utility shell {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  @media (width >= 64rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Mayúsculas espaciadas de la identidad Modern */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+@layer base {
+  html {
+    background: var(--color-n-0);
+    color: var(--color-n-900);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-n-0);
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-sand-300);
+    color: var(--color-n-900);
+  }
+  :focus-visible {
+    outline: 1.5px solid var(--color-n-900);
+    outline-offset: 3px;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+/* Lenis (scroll suave) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
