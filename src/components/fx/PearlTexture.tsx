@@ -2,23 +2,27 @@
 
 /**
  * Fondo "label" de VANTÉ: una tela de texto (VANTÉ · monograma · los cinco pilares) que sigue
- * líneas de duna, apenas visible sobre el marfil, con reflejo perlado (como la tinta perla de un billete).
+ * líneas de duna, sobre el marfil, con reflejo perlado (como la tinta perla de un billete).
  *
- * · No se anima sola: el brillo solo se mueve con el mouse (en teléfonos, con el scroll).
- * · Capa fija detrás de todo el contenido, en todas las páginas.
- * · El texto viene de un mosaico continuo (/images/texture/vante-waves.png) usado como máscara;
- *   el color lo da un degradado cónico + radial alrededor del cursor. Barato: solo cambian 3 variables CSS.
+ * Capas (todas fijas, detrás del contenido, en todas las páginas):
+ *  1. Foto de dunas casi transparente.
+ *  2. El texto, coloreado por un degradado nácar en forma de ola que fluye lento y sin fin.
+ *  3. Un brillo más fuerte alrededor del cursor (en teléfonos sigue el scroll).
+ * El texto es un mosaico continuo (/images/texture/vante-waves.png) usado como máscara, y el color
+ * se mueve con transform (lo hace la GPU), así que es liviano.
  *
- * Para ajustar la intensidad, cambiá TEXT_OPACITY y SAND_OPACITY.
+ * Ajustes rápidos: TEXT_OPACITY, GLOW_OPACITY, SAND_OPACITY y FLOW_SECONDS.
  */
 
 import { useEffect, useRef } from "react";
 
-const TEXT_OPACITY = 0.15; // qué tanto se ve el texto (0 = nada)
-const SAND_OPACITY = 0.07; // foto de dunas de fondo
+const TEXT_OPACITY = 0.24; // qué tanto se ve el texto en general
+const GLOW_OPACITY = 0.6; // intensidad del brillo junto al cursor
+const SAND_OPACITY = 0.08; // foto de dunas de fondo
+const FLOW_SECONDS = 70; // duración de una vuelta completa del degradado (más alto = más lento)
 
-/* Tonos del reflejo perlado. Son la única excepción a la paleta 10-5-5 y viven solo en esta textura.
-   Si se prefieren solo colores de la paleta, cambiá por: "#d1c2a8", "#a9ac90", "#f2ece1", "#b3a283", "#7f8362". */
+/* Tonos del nácar alrededor del cursor. Son, junto con /images/texture/pearl-waves.jpg, la única excepción
+   a la paleta 10-5-5 y viven solo en esta textura. */
 const PEARL = ["#b8789a", "#6f93bd", "#6aa58c", "#bf9c4e", "#907bc0"];
 
 export function PearlTexture() {
@@ -35,6 +39,9 @@ export function PearlTexture() {
       el.style.setProperty("--mx", `${x}%`);
       el.style.setProperty("--my", `${y}%`);
       el.style.setProperty("--ma", `${Math.round(x * 3.6 + y * 1.8)}deg`);
+      // el degradado también se desplaza un poco con el cursor
+      el.style.setProperty("--px", `${((x - 50) * 2.4).toFixed(1)}px`);
+      el.style.setProperty("--py", `${((y - 50) * 2.4).toFixed(1)}px`);
     };
     const queue = () => {
       if (!raf) raf = requestAnimationFrame(apply);
@@ -44,7 +51,6 @@ export function PearlTexture() {
       y = (e.clientY / window.innerHeight) * 100;
       queue();
     };
-    // Teléfonos/tablets: sin mouse, el reflejo se desplaza con el scroll
     const coarse = window.matchMedia("(hover: none)").matches;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const onScroll = () => {
@@ -65,17 +71,28 @@ export function PearlTexture() {
 
   const [a, b, c, d, e] = PEARL;
   return (
-    <div ref={ref} aria-hidden className="pearl-texture pointer-events-none fixed inset-0 z-0">
+    <div ref={ref} aria-hidden className="pearl-texture pointer-events-none fixed inset-0 z-0" style={{ ["--flow" as string]: `${FLOW_SECONDS}s` }}>
       <div className="absolute inset-0 bg-cover bg-center mix-blend-multiply" style={{ backgroundImage: "url(/images/texture/sand-ripples.jpg)", opacity: SAND_OPACITY }} />
+
+      {/* Texto en todo el fondo, con el degradado de olas fluyendo */}
+      <div className="pearl-texture__ink absolute inset-0 overflow-hidden" style={{ opacity: TEXT_OPACITY }}>
+        <div className="pearl-texture__shift absolute inset-0">
+          <div className="pearl-texture__flow" />
+        </div>
+      </div>
+
+      {/* Brillo nácar junto al cursor */}
       <div
         className="pearl-texture__ink absolute inset-0"
         style={{
-          opacity: TEXT_OPACITY,
-          backgroundImage: [
-            // Lejos del cursor: gris taupe (n-400). Cerca: aparece el nácar.
-            "radial-gradient(circle 46vmax at var(--mx) var(--my), transparent 0%, transparent 18%, #9b8e7d 72%)",
-            `conic-gradient(from var(--ma) at var(--mx) var(--my), ${a}, ${b}, ${c}, ${d}, ${e}, ${a})`,
-          ].join(","),
+          opacity: GLOW_OPACITY,
+          backgroundImage: `conic-gradient(from var(--ma) at var(--mx) var(--my), ${a}, ${b}, ${c}, ${d}, ${e}, ${a})`,
+          WebkitMaskImage:
+            "url(/images/texture/vante-waves.png), radial-gradient(circle 30vmax at var(--mx) var(--my), #000 0%, rgb(0 0 0 / 0.55) 35%, transparent 100%)",
+          maskImage:
+            "url(/images/texture/vante-waves.png), radial-gradient(circle 30vmax at var(--mx) var(--my), #000 0%, rgb(0 0 0 / 0.55) 35%, transparent 100%)",
+          WebkitMaskComposite: "source-in",
+          maskComposite: "intersect",
         }}
       />
     </div>

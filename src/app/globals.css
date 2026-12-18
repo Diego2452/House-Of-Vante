@@ -92,21 +92,55 @@
   --mx: 50%;
   --my: 35%;
   --ma: 0deg;
+  --px: 0px;
+  --py: 0px;
+  --tile-w: 1600px;
+  --tile-h: 1200px;
 }
 .pearl-texture__ink {
   -webkit-mask-image: url(/images/texture/vante-waves.png);
   mask-image: url(/images/texture/vante-waves.png);
-  -webkit-mask-size: 1600px 1200px;
-  mask-size: 1600px 1200px;
-  -webkit-mask-repeat: repeat;
-  mask-repeat: repeat;
-  -webkit-mask-position: center top;
-  mask-position: center top;
+  -webkit-mask-size: var(--tile-w) var(--tile-h), 100% 100%;
+  mask-size: var(--tile-w) var(--tile-h), 100% 100%;
+  -webkit-mask-repeat: repeat, no-repeat;
+  mask-repeat: repeat, no-repeat;
+  -webkit-mask-position: center top, 0 0;
+  mask-position: center top, 0 0;
+}
+/* Desplazamiento suave con el cursor */
+.pearl-texture__shift {
+  transform: translate3d(var(--px), var(--py), 0);
+  transition: transform 1.2s var(--ease-lux);
+}
+/* Degradado nácar en forma de ola: una capa más grande que la pantalla que se mueve exactamente
+   un mosaico (1600 × 1200) por vuelta, así el bucle no tiene salto. */
+.pearl-texture__flow {
+  position: absolute;
+  top: -1400px;
+  left: -1800px;
+  right: -200px;
+  bottom: -200px;
+  background: url(/images/texture/pearl-waves.jpg) 0 0 / 1600px 1200px repeat;
+  will-change: transform;
+  animation: pearl-flow var(--flow, 70s) linear infinite;
+}
+@keyframes pearl-flow {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(1600px, 1200px, 0);
+  }
 }
 @media (width < 48rem) {
-  .pearl-texture__ink {
-    -webkit-mask-size: 1200px 900px;
-    mask-size: 1200px 900px;
+  .pearl-texture {
+    --tile-w: 1200px;
+    --tile-h: 900px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pearl-texture__flow {
+    animation: none;
   }
 }
 
