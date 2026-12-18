@@ -10,6 +10,7 @@ import { StoreProvider } from "@/lib/store";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
+import { PearlTexture } from "@/components/fx/PearlTexture";
 
 export const metadata: Metadata = {
   title: { default: "VANTÉ — Timeless by Design.", template: "%s · VANTÉ" },
@@ -39,8 +40,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <StoreProvider>
           <SmoothScroll />
+          <PearlTexture />
           <Navbar />
-          <main className="relative">{children}</main>
+          <main className="relative z-[1]">{children}</main>
           <Footer />
         </StoreProvider>
       </body>

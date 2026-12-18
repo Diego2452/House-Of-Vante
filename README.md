@@ -32,6 +32,7 @@ Las vistas previas de rama (deploy previews) no gastan créditos; solo las publi
 | Paleta 10-5-5, tipografías, ancho universal `shell` | `src/app/globals.css` |
 | Secciones del inicio (scroll animado) | `src/components/home/` |
 | Monograma y letras VANTÉ en 3D | `src/components/fx/Brand3D.tsx` (contornos en `vanteShapes.ts`) |
+| Textura de fondo (VANTÉ sobre olas, reflejo perlado, intensidad) | `src/components/fx/PearlTexture.tsx` + `public/images/texture/` |
 | Equipo (sección "La casa") | `src/app/acerca/page.tsx` |
 | Sello de calidad ProWeb | `src/components/ProWebCredit.tsx` (siglas `VNT`) |
 
@@ -60,3 +61,4 @@ Cuando se quieran cuentas reales, se reemplaza `src/lib/store.tsx` por un provee
 - Precios, y confirmar gramaje del algodón (las imágenes dicen 280–320 g/m², el brand book 240–280).
 - Origen de las telas (el brand book todavía no lo menciona).
 - Todas las imágenes son conceptos digitales; el sitio lo indica como pide el brand book.
+- La foto de dunas del fondo (`public/images/texture/sand-ripples.jpg`) viene de Freepik/Magnific: con licencia gratuita pide dar crédito al autor (o licencia Premium). Si no se quiere, se borra la primera capa de `PearlTexture.tsx` y la textura de texto sigue igual.

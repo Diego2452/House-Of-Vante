@@ -7,7 +7,7 @@ import { Reveal } from "@/components/ui/Reveal";
 export function Featured() {
   const items = FEATURED.slice(0, 4);
   return (
-    <section className="relative z-10 bg-n-0 py-28 md:py-36">
+    <section className="relative z-10 py-28 md:py-36">
       <div className="shell">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <Reveal>

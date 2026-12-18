@@ -87,6 +87,29 @@
   }
 }
 
+/* Textura de fondo VANTÉ (ver src/components/fx/PearlTexture.tsx) */
+.pearl-texture {
+  --mx: 50%;
+  --my: 35%;
+  --ma: 0deg;
+}
+.pearl-texture__ink {
+  -webkit-mask-image: url(/images/texture/vante-waves.png);
+  mask-image: url(/images/texture/vante-waves.png);
+  -webkit-mask-size: 1600px 1200px;
+  mask-size: 1600px 1200px;
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+  -webkit-mask-position: center top;
+  mask-position: center top;
+}
+@media (width < 48rem) {
+  .pearl-texture__ink {
+    -webkit-mask-size: 1200px 900px;
+    mask-size: 1200px 900px;
+  }
+}
+
 /* Lenis (scroll suave) */
 html.lenis,
 html.lenis body {

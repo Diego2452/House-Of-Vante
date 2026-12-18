@@ -30,7 +30,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       </Suspense>
 
       {related.length > 0 && (
-        <section className="bg-n-0 py-24">
+        <section className="py-24">
           <div className="shell">
             <Reveal>
               <h2 className="font-serif text-4xl text-n-900">
