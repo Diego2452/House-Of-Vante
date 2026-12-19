@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 import { useRef } from "react";
+import dynamic from "next/dynamic";
 import { motion, useScroll, useTransform } from "motion/react";
+
+const Brand3D = dynamic(() => import("@/components/fx/Brand3D"), { ssr: false });
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -15,8 +18,18 @@ export function Hero() {
   const lineH = useTransform(scrollYProgress, [0, 0.5], ["0%", "100%"]);
 
   return (
-    <section ref={ref} className="relative z-10 flex h-[100svh] min-h-[640px] items-center">
+    <section ref={ref} className="relative z-10 flex h-[100svh] min-h-[680px] items-center pt-16 lg:pt-20">
       <motion.div style={{ scale, y, opacity }} className="shell flex flex-col items-center text-center">
+        {/* Monograma 3D: gira con el scroll */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.85 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.4, ease: EASE }}
+          aria-hidden
+          className="mb-6 h-[clamp(5.5rem,15svh,9.5rem)] w-[clamp(8rem,22svh,14rem)]"
+        >
+          <Brand3D />
+        </motion.div>
         <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease: EASE }} className="eyebrow text-sand-500">
           The Beginning · Drop 001
         </motion.p>
@@ -60,9 +73,9 @@ export function Hero() {
       </motion.div>
 
       {/* Indicador de scroll */}
-      <div className="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3">
+      <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3 [@media(max-height:820px)]:hidden">
         <span className="eyebrow text-[0.6rem] text-n-400">Scroll</span>
-        <span className="relative h-14 w-px overflow-hidden bg-n-200">
+        <span className="relative h-10 w-px overflow-hidden bg-n-200">
           <motion.span style={{ height: lineH }} className="absolute inset-x-0 top-0 bg-n-900" />
         </span>
       </div>

@@ -138,6 +138,13 @@
     --tile-h: 900px;
   }
 }
+/* Ya desvanecida: se oculta y la animación se pausa (no gasta nada) */
+.pearl-texture[data-off="true"] {
+  visibility: hidden;
+}
+.pearl-texture[data-off="true"] .pearl-texture__flow {
+  animation-play-state: paused;
+}
 @media (prefers-reduced-motion: reduce) {
   .pearl-texture__flow {
     animation: none;

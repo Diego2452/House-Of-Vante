@@ -1,4 +1,3 @@
-import { BrandBackdrop } from "@/components/fx/BrandBackdrop";
 import { Hero } from "@/components/home/Hero";
 import { Manifesto } from "@/components/home/Manifesto";
 import { Meaning } from "@/components/home/Meaning";
@@ -13,7 +12,6 @@ import { InstagramCta } from "@/components/home/InstagramCta";
 export default function Home() {
   return (
     <>
-      <BrandBackdrop />
       <Hero />
       <Manifesto />
       <Meaning />

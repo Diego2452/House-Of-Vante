@@ -1,7 +1,7 @@
 # House of Vanté — sitio web
 
 Sitio de **VANTÉ** (House of Vanté), hecho por **ProWeb Solutions**.
-Next.js 16 + Tailwind CSS v4 + Motion (animaciones con scroll) + Three.js (monograma y letras en 3D).
+Next.js 16 + Tailwind CSS v4 + Motion (animaciones con scroll) + Three.js (monograma en 3D).
 
 ## Arrancar
 
@@ -31,7 +31,7 @@ Las vistas previas de rama (deploy previews) no gastan créditos; solo las publi
 | Usuario de Instagram, canal de cotización (Instagram o WhatsApp), prefijo de orden | `src/config/site.ts` |
 | Paleta 10-5-5, tipografías, ancho universal `shell` | `src/app/globals.css` |
 | Secciones del inicio (scroll animado) | `src/components/home/` |
-| Monograma y letras VANTÉ en 3D | `src/components/fx/Brand3D.tsx` (contornos en `vanteShapes.ts`) |
+| Monograma VANTÉ en 3D del hero | `src/components/fx/Brand3D.tsx` (contorno en `vanteShapes.ts`) |
 | Textura de fondo (VANTÉ sobre olas, reflejo perlado, intensidad) | `src/components/fx/PearlTexture.tsx` + `public/images/texture/` |
 | Equipo (sección "La casa") | `src/app/acerca/page.tsx` |
 | Sello de calidad ProWeb | `src/components/ProWebCredit.tsx` (siglas `VNT`) |

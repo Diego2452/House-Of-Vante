@@ -11,7 +11,10 @@
  * El texto es un mosaico continuo (/images/texture/vante-waves.png) usado como máscara, y el color
  * se mueve con transform (lo hace la GPU), así que es liviano.
  *
- * Ajustes rápidos: TEXT_OPACITY, GLOW_OPACITY, SAND_OPACITY y FLOW_SECONDS.
+ * Solo se ve arriba: al bajar se va desvaneciendo y, a una pantalla de scroll (donde empieza el primer
+ * texto después del hero), el fondo queda marfil liso. Al subir vuelve a aparecer.
+ *
+ * Ajustes rápidos: TEXT_OPACITY, GLOW_OPACITY, SAND_OPACITY, FLOW_SECONDS y FADE_SCREENS.
  */
 
 import { useEffect, useRef } from "react";
@@ -20,6 +23,7 @@ const TEXT_OPACITY = 0.24; // qué tanto se ve el texto en general
 const GLOW_OPACITY = 0.6; // intensidad del brillo junto al cursor
 const SAND_OPACITY = 0.08; // foto de dunas de fondo
 const FLOW_SECONDS = 70; // duración de una vuelta completa del degradado (más alto = más lento)
+const FADE_SCREENS = 0.9; // cuántas pantallas de scroll tarda en desaparecer por completo
 
 /* Tonos del nácar alrededor del cursor. Son, junto con /images/texture/pearl-waves.jpg, la única excepción
    a la paleta 10-5-5 y viven solo en esta textura. */
@@ -59,11 +63,23 @@ export function PearlTexture() {
       y = 40 + Math.cos(s / 950) * 30;
       queue();
     };
+    // Desvanecido con el scroll (todas las páginas)
+    const onFade = () => {
+      const k = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * FADE_SCREENS)));
+      const o = 1 - k * k * (3 - 2 * k);
+      el.style.opacity = o.toFixed(3);
+      el.dataset.off = o < 0.01 ? "true" : "false";
+    };
     window.addEventListener("pointermove", onPointer, { passive: true });
+    window.addEventListener("scroll", onFade, { passive: true });
+    window.addEventListener("resize", onFade);
     if (coarse && !reduced) window.addEventListener("scroll", onScroll, { passive: true });
     apply();
+    onFade();
     return () => {
       window.removeEventListener("pointermove", onPointer);
+      window.removeEventListener("scroll", onFade);
+      window.removeEventListener("resize", onFade);
       window.removeEventListener("scroll", onScroll);
       if (raf) cancelAnimationFrame(raf);
     };
